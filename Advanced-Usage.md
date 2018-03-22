@@ -32,7 +32,7 @@ area = rectangle >> p.multiply(____.width, ____.height)
 ```
 
 ```python
-square_array = [1,2,3] >> f.tile_array(____.length)
+square_array = [1,2,3] >> p.tile_array(____.length)
 
 square_array # -> [[1,2,3],
              #     [1,2,3],
