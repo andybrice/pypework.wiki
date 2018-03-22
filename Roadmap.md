@@ -1,5 +1,3 @@
-# Pypework Roadmap #
-
 ### Pipeable Methods and Properties
 
 Chain together functions and methods or properties in any order.
