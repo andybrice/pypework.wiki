@@ -1,26 +1,15 @@
 ### Pipeable Methods and Properties
 
-Chain together functions and methods or properties in any order.
-
-```python
-[1,2,3,2,3,3,1,2,3,2] >> f.filter(3).length >> f.increment # -> 5
-```
-or
+More natural syntax for chaining methods and properties in pipelines. So:
 
 ```python
 [1,2,3,2,3,3,1,2,3,2] >> f.filter(3) >> ____.length >> f.increment # -> 5
 ```
 
-### Input Properties in Calls
-
-Reference properties of the input object as values in function arguments.
+Becomes:
 
 ```python
-square_array = [1,2,3] >> f.tile_array(____.length)
-
-square_array # -> [[1,2,3],
-             #     [1,2,3],
-             #     [1,2,3]]
+[1,2,3,2,3,3,1,2,3,2] >> f.filter(3).length >> f.increment # -> 5
 ```
 
 ### Simple Initialization
