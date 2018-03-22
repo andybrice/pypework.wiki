@@ -1,0 +1,46 @@
+## Attributes, Methods, & Subscripts in Pipelines ##
+
+To include attributes, methods, or subscripts in pipelines, instantiate a Pypework Placeholder object:
+
+```python
+____ = Pypework.Placeholder()
+```
+
+Now you can chain together methods with functions like so:
+
+```python
+bounding_area = ellipse >> f.bounding_box >> ____.area
+```
+
+The placeholder represents the object which is piped into it from the left.
+
+## Attributes, Methods, & Subscripts in Function Calls ##
+
+To include attributes, methods, or subscripts in function calls, instantiate a Pypework Placeholder object and a Partial Catcher object with the current module's scope:
+
+```python
+____ = Pypework.Placeholder()
+p = Pypework.PartialCatcher(scope = __name__)
+```
+
+Append the name of the Partial catcher to any function you want to pipe with Placeholders in its arguments. For instance `multiply` becomes `p.multiply`.
+
+You can now include the placeholder in pipeline function calls to reference attributes, methods, or subscripts of the object piped into the function: 
+
+```python
+area = rectangle >> p.multiply(____.width, ____.height)
+```
+
+## Argument Order ##
+
+A Pypework Function Catcher always pipes the input object into the first argument of a function. For instance:
+
+```python
+10 >> f.subtract(7) # -> 3
+```
+
+In contrast, a Partial Catcher allows to to pipe the input object into any argument or keyword argument by using a Placeholder. Like so:
+
+```python
+7 >> f.subtract(____, 10) # -> 3
+```
