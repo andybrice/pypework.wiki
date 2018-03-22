@@ -47,7 +47,7 @@ A Pypework Function Catcher always pipes the input object into the first argumen
 10 >> f.subtract(7) # -> 3
 ```
 
-In contrast, a Partial Catcher allows to to pipe the input object into any argument or keyword argument by using a Placeholder. Like so:
+In contrast, a Partial Catcher allows you to pipe the input object into any argument or keyword argument by using a Placeholder. Like so:
 
 ```python
 7 >> p.subtract(10, ____) # -> 3
