@@ -31,10 +31,6 @@ You can now include the placeholder in pipeline function calls to reference attr
 area = rectangle >> p.multiply(____.width, ____.height)
 ```
 
-### Input Properties in Calls
-
-Reference properties of the input object as values in function arguments.
-
 ```python
 square_array = [1,2,3] >> f.tile_array(____.length)
 
